@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A-to-Z Online Shop | গ্যাজেট, খাবার, ফার্মিং ও মেশিনারি</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- Top Festive Offer Banner (Auto Start & Auto Expire with Image/Video) -->
+  <div id="offer-banner-container" class="offer-banner hidden">
+    <div class="offer-media" id="offer-media-slot"></div>
+    <div class="offer-content">
+      <span class="offer-badge">বিশেষ উৎসব অফার</span>
+      <h2 id="offer-title">ঈদ স্পেশাল মেগা ডিসকাউন্ট!</h2>
+      <p id="offer-desc">সকল পণ্যে বিশেষ ছাড় চলছে! সীমিত সময়ের জন্য।</p>
+      <div class="countdown-box">
+        <span>অফার শেষ হতে বাকি:</span>
+        <strong id="offer-countdown">00d 00h 00m 00s</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header & Navigation -->
+  <header class="navbar">
+    <div class="container nav-flex">
+      <div class="logo">
+        <i class="fa-solid fa-store"></i>
+        <span>A-to-Z <strong>Shop</strong></span>
+      </div>
+
+      <div class="search-bar">
+        <input type="text" id="search-input" placeholder="গ্যাজেট, খাবার, এনিমেল ফিডস, মেশিনারি খুঁজুন..." />
+        <button id="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+      </div>
+
+      <div class="nav-actions">
+        <button class="btn-outline" id="toggle-admin-btn">
+          <i class="fa-solid fa-gear"></i> অ্যাডমিন প্যানেল
+        </button>
+        <button class="btn-primary" id="open-cart-btn">
+          <i class="fa-solid fa-cart-shopping"></i> কার্ট (<span id="cart-count">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Storefront -->
+  <main class="container">
+
+    <!-- Dynamic Categories with Images/Icons -->
+    <section class="section">
+      <div class="section-header">
+        <h2>পণ্য ক্যাটাগরি সমূহ</h2>
+        <button class="btn-sm" id="reset-filter-btn">সব পণ্য দেখুন</button>
+      </div>
+      <div class="category-grid" id="category-grid">
+        <!-- Categories injected by app.js -->
+      </div>
+    </section>
+
+    <!-- Product Catalog -->
+    <section class="section">
+      <div class="section-header">
+        <h2 id="current-category-title">সকল পণ্য</h2>
+        <span id="product-count-label">০ টি পণ্য</span>
+      </div>
+      <div class="product-grid" id="product-grid">
+        <!-- Products injected by app.js -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Admin Panel Modal / Section -->
+  <section id="admin-panel" class="admin-panel hidden">
+    <div class="admin-container">
+      <div class="admin-header">
+        <h2><i class="fa-solid fa-sliders"></i> স্টোর ম্যানেজমেন্ট (Admin Panel)</h2>
+        <button class="btn-danger" id="close-admin-btn"><i class="fa-solid fa-xmark"></i> বন্ধ করুন</button>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="tab-btn active" data-tab="tab-categories">১. ক্যাটাগরি যোগ করুন</button>
+        <button class="tab-btn" data-tab="tab-products">২. পণ্য ও দাম/ছবি এডিট</button>
+        <button class="tab-btn" data-tab="tab-offers">৩. উৎসব অফার (টাইমার ও ভিডিও/ছবি)</button>
+        <button class="tab-btn" data-tab="tab-socials">৪. সোশ্যাল ও হোয়াটসঅ্যাপ লিংক</button>
+      </div>
+
+      <!-- Tab 1: Add Dynamic Category with Image/Icon -->
+      <div class="tab-content active" id="tab-categories">
+        <h3>নতুন ক্যাটাগরি তৈরি করুন (ছবি ও আইকনসহ)</h3>
+        <form id="add-category-form" class="admin-form">
+          <input type="text" id="cat-name" placeholder="ক্যাটাগরির নাম (যেমন: মেশিনারি, সিডস)" required />
+          <input type="url" id="cat-image" placeholder="ক্যাটাগরি ছবির URL দিন (বা নিচে ফাইল আপলোড করুন)" />
+          <input type="file" id="cat-image-file" accept="image/*" />
+          <button type="submit" class="btn-primary">ক্যাটাগরি যুক্ত করুন</button>
+        </form>
+        <div id="admin-category-list" class="admin-list"></div>
+      </div>
+
+      <!-- Tab 2: Add Product & Edit Price / Images -->
+      <div class="tab-content" id="tab-products">
+        <h3>নতুন পণ্য যোগ করুন</h3>
+        <form id="add-product-form" class="admin-form">
+          <input type="text" id="prod-name" placeholder="পণ্যের নাম" required />
+          <select id="prod-category" required></select>
+          <input type="number" id="prod-price" placeholder="মূল দাম (৳)" required />
+          <input type="number" id="prod-offer-price" placeholder="অফার দাম (ঐচ্ছিক, ৳)" />
+          <input type="text" id="prod-spec" placeholder="বিবরণ / ওজন / ওয়ারেন্টি (যেমন: ৫০ কেজি বস্তা)" />
+          <input type="url" id="prod-image" placeholder="পণ্যের প্রধান ছবির URL" />
+          <input type="file" id="prod-image-file" accept="image/*" />
+          <label class="checkbox-label">
+            <input type="checkbox" id="prod-own-made" /> আমাদের নিজস্ব তৈরি পণ্য (Our Own Product)
+          </label>
+          <button type="submit" class="btn-primary">পণ্য যুক্ত করুন</button>
+        </form>
+
+        <hr />
+        <h3>বিদ্যমান পণ্যের দাম বাড়ান/কমান ও ছবি পরিবর্তন করুন</h3>
+        <div id="admin-product-list" class="admin-product-list"></div>
+      </div>
+
+      <!-- Tab 3: Timed Festive Offer with Video/Image -->
+      <div class="tab-content" id="tab-offers">
+        <h3>উৎসব / বিশেষ অফার সেট করুন (সময় শেষ হলে অটো মুছে যাবে)</h3>
+        <form id="offer-form" class="admin-form">
+          <input type="text" id="input-offer-title" placeholder="অফারের শিরোনাম (যেমন: ঈদ উল ফিতর মেগা অফার)" required />
+          <input type="text" id="input-offer-desc" placeholder="অফারের বিবরণ (যেমন: সব পণ্যে ২০% ছাড়!)" required />
+          <select id="input-offer-media-type">
+            <option value="image">ছবি (Image)</option>
+            <option value="video">ভিডিও (Video MP4/WebM)</option>
+          </select>
+          <input type="url" id="input-offer-media-url" placeholder="ছবি বা ভিডিওর URL দিন" />
+          <input type="file" id="input-offer-media-file" accept="image/*,video/*" />
+          <label>অফার শুরুর সময় (Start Time):</label>
+          <input type="datetime-local" id="input-offer-start" required />
+          <label>অফার শেষের সময় (End Time - এর পর অটো মুছে যাবে):</label>
+          <input type="datetime-local" id="input-offer-end" required />
+          <button type="submit" class="btn-primary">অফার চালু / শিডিউল করুন</button>
+          <button type="button" class="btn-danger" id="clear-offer-btn">বর্তমান অফার মুছুন</button>
+        </form>
+      </div>
+
+      <!-- Tab 4: Social Links Management -->
+      <div class="tab-content" id="tab-socials">
+        <h3>সোশ্যাল মিডিয়া ও হোয়াটসঅ্যাপ লিংক পরিবর্তন করুন</h3>
+        <form id="social-form" class="admin-form">
+          <label>WhatsApp নম্বর (কান্ট্রি কোডসহ, যেমন: 8801700000000):</label>
+          <input type="text" id="social-whatsapp" placeholder="8801700000000" required />
+          <label>YouTube চ্যানেল লিংক:</label>
+          <input type="url" id="social-youtube" placeholder="https://youtube.com/@yourchannel" required />
+          <label>Facebook পেজ লিংক:</label>
+          <input type="url" id="social-facebook" placeholder="https://facebook.com/yourpage" required />
+          <label>TikTok আইডি লিংক:</label>
+          <input type="url" id="social-tiktok" placeholder="https://tiktok.com/@yourid" required />
+          <button type="submit" class="btn-primary">লিংক সেভ করুন</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shopping Cart Drawer -->
+  <aside id="cart-drawer" class="cart-drawer hidden">
+    <div class="cart-header">
+      <h3>আপনার শপিং কার্ট</h3>
+      <button id="close-cart-btn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total">মোট বিল: <strong id="cart-total-price">৳০</strong></div>
+      <form id="checkout-form" class="checkout-form">
+        <input type="text" id="cust-name" placeholder="আপনার নাম" required />
+        <input type="tel" id="cust-phone" placeholder="মোবাইল নম্বর" required />
+        <input type="text" id="cust-address" placeholder="সম্পূর্ণ ঠিকানা" required />
+        <select id="payment-method">
+          <option value="COD">ক্যাশ অন ডেলিভারি (COD)</option>
+          <option value="bKash">বিকাশ (bKash)</option>
+          <option value="Nagad">নগদ (Nagad)</option>
+        </select>
+        <button type="submit" class="btn-primary w-full">অর্ডার কনফার্ম করুন</button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Floating Social & WhatsApp Icons -->
+  <div class="floating-socials">
+    <a id="float-whatsapp" href="#" target="_blank" class="social-icon whatsapp" title="WhatsApp-এ মেসেজ দিন">
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+    <a id="float-youtube" href="#" target="_blank" class="social-icon youtube" title="YouTube চ্যানেল">
+      <i class="fa-brands fa-youtube"></i>
+    </a>
+    <a id="float-facebook" href="#" target="_blank" class="social-icon facebook" title="Facebook পেজ">
+      <i class="fa-brands fa-facebook-f"></i>
+    </a>
+    <a id="float-tiktok" href="#" target="_blank" class="social-icon tiktok" title="TikTok আইডি">
+      <i class="fa-brands fa-tiktok"></i>
+    </a>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>A-to-Z Online Shop</h3>
+        <p>গ্যাজেট, খাবার পণ্য, এনিমেল ফিডস, ফার্মিং ও মেশিনারি—আপনার বিশ্বস্ত অনলাইন স্টোর।</p>
+      </div>
+      <div>
+        <h4>সরাসরি যোগাযোগ ও সোশ্যাল মিডিয়া</h4>
+        <div class="footer-socials">
+          <a id="footer-whatsapp" href="#" target="_blank"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+          <a id="footer-youtube" href="#" target="_blank"><i class="fa-brands fa-youtube"></i> YouTube</a>
+          <a id="footer-facebook" href="#" target="_blank"><i class="fa-brands fa-facebook"></i> Facebook</a>
+          <a id="footer-tiktok" href="#" target="_blank"><i class="fa-brands fa-tiktok"></i> TikTok</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 A-to-Z Online Shop. সর্বস্বত্ব সংরক্ষিত।</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
